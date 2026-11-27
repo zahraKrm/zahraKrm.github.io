@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spatial Occupancy versus Queue Counts · Zahra Karami</title>
+  <meta name="description" content="Project page of “Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control” by Zahra Karami and Azadeh Zamanifar, submitted to Scientific Reports (2026): abstract, key findings, figures, PDF, code and BibTeX.">
+  <meta name="author" content="Zahra Karami">
+  <link rel="canonical" href="https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control">
+  <meta name="citation_author" content="Karami, Zahra">
+  <meta name="citation_author_institution" content="Science and Research Branch, Islamic Azad University">
+  <meta name="citation_author" content="Zamanifar, Azadeh">
+  <meta name="citation_author_institution" content="Science and Research Branch, Islamic Azad University">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://zahrakrm.github.io/assets/files/Spatial_Occupancy_versus_Queue_Counts_Karami_Zamanifar_2026.pdf">
+  <meta name="citation_abstract_html_url" content="https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/">
+
+  <!-- Social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Zahra Karami">
+  <meta property="og:title" content="Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control">
+  <meta property="og:description" content="A spatial occupancy DQN lowers mean waiting time by 13.1% versus tabular Q-learning on queue counts. Submitted to Scientific Reports by Zahra Karami and Azadeh Zamanifar, 2026.">
+  <meta property="og:url" content="https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/">
+  <meta property="og:image" content="https://zahrakrm.github.io/assets/img/og-paper.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Title of the paper and its overview diagram">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1316" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control",
+    "name": "Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control",
+    "author": [
+      { "@type": "Person", "name": "Zahra Karami", "url": "https://zahrakrm.github.io/" },
+      { "@type": "Person", "name": "Azadeh Zamanifar" }
+    ],
+    "datePublished": "2026",
+    "inLanguage": "en",
+    "url": "https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/",
+    "image": "https://zahrakrm.github.io/assets/img/og-paper.png",
+    "keywords": ["reinforcement learning", "deep Q-network", "Q-learning", "traffic signal control", "evaluation"],
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zahrakrm.github.io/assets/files/Spatial_Occupancy_versus_Queue_Counts_Karami_Zamanifar_2026.pdf",
+      "encodingFormat": "application/pdf"
+    }
+  }
+  </script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7.5-5 4.5 5 4.5"/><path d="m15.5 7.5 5 4.5-5 4.5"/><path d="m13.5 5-3 14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v.5"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.2-.8 2-2 2v2c1.2 0 2 .8 2 2v2c0 2 1 3 3 3"/><path d="M16 4c2 0 3 1 3 3v2c0 1.2.8 2 2 2v2c-1.2 0-2 .8-2 2v2c0 2-1 3-3 3"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">ZK</span>Zahra Karami</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#research" aria-current="page">Research</a></li>
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="../assets/files/Zahra_Karami_CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span class="btn-cv-label">CV</span><span class="visually-hidden"> (PDF)</span></a>
+        <button class="icon-btn js-only" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle js-only" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =========================================================== TITLE -->
+    <section class="paper-hero" aria-labelledby="paper-title">
+      <div class="container">
+        <a class="back-link" href="../#research"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to homepage</a>
+        <div><span class="badge">Submitted to Scientific Reports · 2026</span></div>
+        <h1 id="paper-title">Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control</h1>
+        <ul class="paper-authors">
+          <li><a href="../">Zahra Karami</a></li>
+          <li>Azadeh Zamanifar</li>
+        </ul>
+        <p class="paper-affil">School of Electrical and Computer Engineering, Science and Research Branch, Islamic Azad University, Tehran, Iran</p>
+        <div class="pub-actions">
+          <a class="btn btn-primary" href="../assets/files/Spatial_Occupancy_versus_Queue_Counts_Karami_Zamanifar_2026.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/zahraKrm/Deep-RL-Traffic-Signal-Control"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          <a class="btn btn-secondary" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== TEASER -->
+    <section class="section pt-0" aria-label="Overview figure">
+      <div class="container">
+        <figure class="figure">
+          <a class="figure-frame" href="../assets/img/paper/overview.webp" title="Open the full-size figure">
+            <img src="../assets/img/paper/overview.webp" width="1291" height="352" decoding="async"
+                 alt="Overview diagram: shared arrival streams drive a grid simulator. The deep Q-network reads a 20 by 20 by 3 spatial occupancy image; tabular Q-learning reads the north-south and east-west queue counts. Both choose a green phase, and a phase change adds a three-step all-red interval. Evaluation uses mean waiting time and episode reward.">
+          </a>
+          <figcaption><strong>Two ways to see an intersection.</strong> Shared arrival streams drive a grid simulator. The DQN works on a 20×20 grid and observes a spatial occupancy image; tabular Q-learning works on a 15×15 grid and observes the two queue counts. Each agent chooses which phase gets green, and a phase change adds a three-step all-red interval.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== TL;DR + ABSTRACT -->
+    <section class="section pt-0" aria-labelledby="abstract-title">
+      <div class="container prose">
+        <p class="tldr"><strong>In short.</strong> On 1,000 paired episodes, a deep Q-network that sees a 20×20 image of every vehicle and the current signal phase lowers mean waiting time by 13.1% compared with tabular Q-learning on two queue counts, and it does better in 64.1% of episodes. The gain holds at every demand level and is largest in light traffic. The learned Q-table is noisy and cannot take the active phase into account.</p>
+
+        <h2 id="abstract-title" class="mt-lg">Abstract</h2>
+        <p>Traffic signals that adapt to current conditions can reduce delay at busy intersections. Reinforcement learning (RL) lets a signal controller learn its timing from experience, but the result depends on how the controller sees the intersection. This paper compares two Q-learning agents that differ mainly in their state. A deep Q-network (DQN) receives a 20×20 image that shows the position of every vehicle and the current signal phase. A tabular Q-learning agent receives only two numbers: the queue counts on the north–south and east–west approaches. Both agents control a two-phase signal with a three-step all-red interval at an isolated four-way intersection in a grid simulator. We test them on the same 1,000 episodes, built from shared pre-generated arrival streams, and compare them episode by episode.</p>
+        <p>The DQN lowers the mean waiting time per vehicle from 3.11 to 2.70 simulation steps, a reduction of 13.1%, and raises the mean episode reward from −108.47 to −92.85, an improvement of 14.4%. It does better in 64.1% of the paired episodes (Wilcoxon <em>p</em> &lt; 10<sup>−20</sup>). The advantage holds at every demand level and is largest in light traffic. An inspection of the learned Q-table shows a noisy policy that cannot take the active phase into account. These results suggest that a spatial state, combined with a neural network, leads to better timing decisions than aggregate queue counts.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================== FINDINGS -->
+    <section class="section pt-0" aria-labelledby="findings-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="findings-title">Key findings</h2>
+          <p>1,000 paired held-out episodes</p>
+        </div>
+        <ul class="findings">
+          <li class="finding"><span class="num">13.1%</span><p>lower mean waiting time per vehicle for the spatial DQN than for tabular Q-learning (2.70 vs. 3.11 simulation steps).</p></li>
+          <li class="finding"><span class="num">14.4%</span><p>higher mean episode reward (−92.85 vs. −108.47).</p></li>
+          <li class="finding"><span class="num">64.1%</span><p>of paired episodes have a lower waiting time under the DQN (Wilcoxon <em>p</em> &lt; 10<sup>−20</sup>).</p></li>
+          <li class="finding"><span class="num">21.9%</span><p>relative waiting-time reduction in the lightest demand group. The DQN does better in every demand group, and the gain is largest in light traffic.</p></li>
+          <li class="finding"><span class="num">70%</span><p>of visited states with unequal queue counts, the learned table serves the busier approach. It cannot see which phase is active.</p></li>
+          <li class="finding"><span class="num">1,000</span><p>held-out episodes share the same pre-generated arrival streams, so the two agents are compared episode by episode.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= FIGURES -->
+    <section class="section pt-0" aria-labelledby="figures-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="figures-title">Figures</h2>
+          <p>From the paper</p>
+        </div>
+        <div class="figures">
+          <figure class="figure">
+            <a class="figure-frame" href="../assets/img/paper/state.webp" title="Open the full-size figure">
+              <img src="../assets/img/paper/state.webp" width="1259" height="949" loading="lazy" decoding="async"
+                   alt="State representations on the 20 by 20 grid while north-south is green: the intersection with vehicles and signal heads, the RGB image the deep Q-network receives, and its three colour channels. Tabular Q-learning uses only the two queue counts.">
+            </a>
+            <figcaption><strong>How each agent sees the intersection.</strong> One simulator state on the DQN’s 20×20 grid, with north–south green. (a) Vehicles, signal heads and queue counts. (b) The 20×20×3 image the DQN receives. (c)–(e) Its colour channels. Tabular Q-learning uses only the queue counts, computed on its own 15×15 grid.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a class="figure-frame" href="../assets/img/paper/main.webp" title="Open the full-size figure">
+              <img src="../assets/img/paper/main.webp" width="1305" height="452" loading="lazy" decoding="async"
+                   alt="Distributions of waiting time and episode reward for tabular Q-learning and the deep Q-network over 1,000 episodes, plus the cumulative distribution of waiting time. The DQN has the lower waiting time and the higher reward.">
+            </a>
+            <figcaption><strong>Test results over 1,000 episodes.</strong> (a) Mean waiting time per vehicle and (b) episode reward. (c) Cumulative distribution of waiting time. The DQN cuts the mean from 3.11 to 2.70 steps per vehicle (13.1%) and improves the mean episode reward by 14.4%.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a class="figure-frame" href="../assets/img/paper/paired.webp" title="Open the full-size figure">
+              <img src="../assets/img/paper/paired.webp" width="1258" height="449" loading="lazy" decoding="async"
+                   alt="Paired comparison: waiting time of the DQN against Q-learning for each episode, and histograms of the paired differences in waiting time and reward. Most episodes favor the DQN.">
+            </a>
+            <figcaption><strong>Paired comparison.</strong> Both agents face the same arrival streams. (a) Waiting time of the DQN against Q-learning; points below the diagonal are episodes where the DQN waits less (64.1% of episodes). (b)–(c) Paired differences in waiting time and episode reward. Positive values favor the DQN.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a class="figure-frame" href="../assets/img/paper/demand.webp" title="Open the full-size figure">
+              <img src="../assets/img/paper/demand.webp" width="1296" height="440" loading="lazy" decoding="async"
+                   alt="Mean waiting time in five demand groups, and a moving average of waiting time over the test sequence. The DQN is below Q-learning in every group and every window.">
+            </a>
+            <figcaption><strong>Demand and stability.</strong> (a) Mean waiting time in five groups of offered demand. The DQN does better in every group, with the largest relative gain in light traffic (21.9% and 18.4% in the two lightest groups). (b) Moving average over 100 episodes: the DQN stays below Q-learning in every window.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a class="figure-frame" href="../assets/img/paper/qtable.webp" title="Open the full-size figure">
+              <img src="../assets/img/paper/qtable.webp" width="1179" height="528" loading="lazy" decoding="async"
+                   alt="The learned Q-table: greedy action for each pair of queue counts, and the difference between the two action values. Hatched cells were never visited. The policy is noisy around equal queue counts.">
+            </a>
+            <figcaption><strong>The learned Q-table.</strong> Queue counts up to 15. (a) Greedy action for each pair of counts. (b) Difference between the two action values; positive values favor serving north–south. Hatched cells were never visited. Among visited states with unequal counts, the greedy action serves the busier approach in 70% of cases. The table does not know which phase is active.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== CODE + CITE -->
+    <section class="section pt-0" aria-labelledby="citation-title">
+      <div class="container section-narrow">
+        <div class="section-head">
+          <h2 id="citation-title">Code and citation</h2>
+        </div>
+        <p class="muted-text">The simulator, the training and evaluation scripts and the trained agents are on <a href="https://github.com/zahraKrm/Deep-RL-Traffic-Signal-Control">GitHub</a>. If you use this work, please cite:</p>
+        <div class="code-block" id="citation">
+<pre id="bibtex-paper">@misc{karami2026spatial,
+  title  = {Spatial Occupancy versus Queue Counts: {D}eep and
+            Tabular {Q}-Learning for Adaptive Traffic Signal Control},
+  author = {Karami, Zahra and Zamanifar, Azadeh},
+  year   = {2026},
+  note   = {Submitted to Scientific Reports},
+  url    = {https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/}
+}</pre>
+          <button class="copy-btn js-only" type="button" data-copy="bibtex-paper"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-label>Copy</span></button>
+        </div>
+        <div class="pub-actions">
+          <a class="btn btn-primary" href="../assets/files/Spatial_Occupancy_versus_Queue_Counts_Karami_Zamanifar_2026.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/zahraKrm/Deep-RL-Traffic-Signal-Control"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Zahra Karami</p>
+      <p><a href="../">Homepage</a> · <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
