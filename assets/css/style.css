@@ -583,6 +583,7 @@ html:not(.js) .js-only {
   font-weight: 600;
   letter-spacing: 0.02em;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .profile-name {
