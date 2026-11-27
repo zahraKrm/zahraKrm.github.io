@@ -1,8 +1,8 @@
 # zahrakrm.github.io
 
 Personal website of **Zahra Karami**: research, projects, education, skills, CV and contact,
-plus a project page for the preprint *Pixels or Queues? A Careful Evaluation of Deep and Tabular
-Reinforcement Learning for Traffic Signal Control*.
+plus a project page for *Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning
+for Adaptive Traffic Signal Control*, submitted to Scientific Reports.
 
 Plain HTML, CSS and a little JavaScript. There is no build step, no framework and no external
 request (fonts are self-hosted), so GitHub Pages can serve the files exactly as they are.
@@ -41,11 +41,11 @@ Every later commit to `main` republishes the site automatically.
 
 ```
 index.html                     Homepage: about, research, projects, education, skills, contact
-pixels-or-queues/index.html    Project page of the paper: abstract, key findings, figures, BibTeX
+spatial-occupancy-versus-queue-counts/index.html    Project page of the paper: abstract, key findings, figures, BibTeX
 404.html                       "Page not found" page (self-contained)
 assets/css/style.css           All styles. Colours and fonts are set at the top (design tokens)
 assets/js/main.js              Theme switch, mobile menu, active-section highlight, copy buttons
-assets/files/                  Zahra_Karami_CV.pdf and the paper PDF
+assets/files/                  Zahra_Karami_CV.pdf and the submitted paper PDF
 assets/img/paper/              Figures from the paper (WebP)
 assets/img/                    Favicons and the link-preview images (og-home.png, og-paper.png)
 assets/fonts/                  Inter and Source Serif 4 (SIL Open Font License, licence files included)

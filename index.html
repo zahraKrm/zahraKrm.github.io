@@ -118,11 +118,11 @@
             <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Tehran, Iran</p>
             <h1 id="about-title">Zahra Karami</h1>
             <p class="lead">I work on reinforcement learning, deep learning and computer vision, with a focus on evaluating learning agents carefully.</p>
-            <p>I studied Computer Engineering (B.Sc., 2022–2026) at the Science and Research Branch of Islamic Azad University in Tehran, with a GPA of 19.37/20, and ranked 2nd among Computer Engineering students.</p>
-            <p>My first paper, <a href="pixels-or-queues/"><em>Pixels or Queues?</em></a>, written with Dr. Azadeh Zamanifar, compares a pixel-based deep Q-network with tabular Q-learning for traffic signal control, and shows how the choice of metric and simulator details can change which controller looks best. I am also interested in AI for healthcare and medical imaging.</p>
+            <p>I studied Computer Engineering (B.Sc., 2022–2026) at the Science and Research Branch of Islamic Azad University in Tehran, with a GPA of 19.37/20, and ranked 3rd among Computer Engineering students.</p>
+            <p>My first paper, <a href="spatial-occupancy-versus-queue-counts/"><em>Spatial Occupancy versus Queue Counts</em></a>, written with Dr. Azadeh Zamanifar and submitted to Scientific Reports, compares a convolutional deep Q-network that reads a spatial occupancy image with tabular Q-learning on queue counts for adaptive traffic signal control. I am also interested in AI for healthcare and medical imaging.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="assets/files/Zahra_Karami_CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
-              <a class="btn btn-secondary" href="pixels-or-queues/">Read the paper<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a class="btn btn-secondary" href="spatial-occupancy-versus-queue-counts/">Read the paper<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             </div>
             <ul class="hero-links">
               <li><a href="mailto:zahra.krm004@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
@@ -135,7 +135,7 @@
             <div class="profile-top">
               <!-- To use a photo, replace this div with:
                    <img class="avatar" src="assets/img/profile.jpg" alt="Zahra Karami" width="84" height="84"> -->
-              <img class="avatar" src="assets/img/profile.jpg" alt="Zahra Karami" width="84" height="84">
+              <div class="avatar" aria-hidden="true">ZK</div>
               <div>
                 <p class="profile-name">Zahra Karami</p>
                 <p class="profile-role">Computer Engineering · Machine Learning</p>
@@ -143,8 +143,8 @@
             </div>
             <ul class="facts">
               <li><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span><strong>B.Sc. in Computer Engineering</strong>Science and Research Branch, Islamic Azad University · 2022–2026</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span><strong>GPA 19.37 / 20</strong>Ranked 2nd among Computer Engineering students</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span><strong>Preprint, 2026</strong>Deep vs. tabular reinforcement learning for traffic signal control</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span><strong>GPA 19.37 / 20</strong>Ranked 3rd among Computer Engineering students</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span><strong>Submitted, 2026</strong>Spatial occupancy vs. queue counts for traffic signal control</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span><strong>English: TOEFL iBT 100/120</strong>Farsi: native</span></li>
             </ul>
           </aside>
@@ -169,35 +169,35 @@
       <div class="container">
         <div class="section-head">
           <h2 id="research-title">Research</h2>
-          <p>Preprint, 2026</p>
+          <p>Submitted to Scientific Reports, 2026</p>
         </div>
 
         <article class="pub">
-          <a class="pub-figure" href="pixels-or-queues/" aria-label="Project page of Pixels or Queues?">
-            <img src="assets/img/paper/overview.webp" width="1838" height="726" loading="lazy" decoding="async"
-                 alt="Overview diagram: the simulated intersection is seen either as a raw pixel raster that a deep Q-network maps to two action values, or as two queue counts that index a Q-table; both pick which direction gets green.">
+          <a class="pub-figure" href="spatial-occupancy-versus-queue-counts/" aria-label="Project page of Spatial Occupancy versus Queue Counts">
+            <img src="assets/img/paper/overview.webp" width="1291" height="352" loading="lazy" decoding="async"
+                 alt="Overview diagram: shared traffic arrival streams drive a grid simulator. A deep Q-network reads a 20 by 20 by 3 spatial occupancy image, while tabular Q-learning reads two queue counts. Both choose a green phase, and a phase change adds a three-step all-red interval.">
           </a>
           <div class="pub-body">
             <div>
-              <span class="badge">Preprint · 2026</span>
-              <h3 class="pub-title"><a href="pixels-or-queues/">Pixels or Queues? A Careful Evaluation of Deep and Tabular Reinforcement Learning for Traffic Signal Control</a></h3>
+              <span class="badge">Submitted · 2026</span>
+              <h3 class="pub-title"><a href="spatial-occupancy-versus-queue-counts/">Spatial Occupancy versus Queue Counts: Deep and Tabular Q-Learning for Adaptive Traffic Signal Control</a></h3>
               <p class="authors"><span class="me">Zahra Karami</span> and Azadeh Zamanifar</p>
-              <p class="pub-summary">We compare a deep Q-network that reads raw 20×20 occupancy images with tabular Q-learning on queue counts for an isolated intersection, and re-evaluate both on 5,000 held-out episodes with classical baselines, demand sweeps and a delay measure that also counts the all-red clearance intervals.</p>
+              <p class="pub-summary">We compare a deep Q-network that reads a 20×20 spatial occupancy image with tabular Q-learning on two queue counts, at an isolated four-approach intersection. On 1,000 paired held-out episodes the DQN lowers mean waiting time by 13.1% and improves mean episode reward by 14.4%.</p>
               <div class="pub-actions">
-                <a class="btn btn-primary btn-sm" href="assets/files/Pixels_or_Queues_Karami_Zamanifar_2026.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
-                <a class="btn btn-secondary btn-sm" href="pixels-or-queues/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>Project page</a>
+                <a class="btn btn-primary btn-sm" href="assets/files/Spatial_Occupancy_versus_Queue_Counts_Karami_Zamanifar_2026.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+                <a class="btn btn-secondary btn-sm" href="spatial-occupancy-versus-queue-counts/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>Project page</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/zahraKrm/Deep-RL-Traffic-Signal-Control"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
               </div>
               <details class="bibtex">
                 <summary><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</summary>
                 <div class="code-block">
-<pre id="bibtex-home">@misc{karami2026pixels,
-  title  = {Pixels or Queues? {A} Careful Evaluation of Deep and
-            Tabular Reinforcement Learning for Traffic Signal Control},
+<pre id="bibtex-home">@misc{karami2026spatial,
+  title  = {Spatial Occupancy versus Queue Counts: {D}eep and
+            Tabular {Q}-Learning for Adaptive Traffic Signal Control},
   author = {Karami, Zahra and Zamanifar, Azadeh},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://zahrakrm.github.io/pixels-or-queues/}
+  note   = {Submitted to Scientific Reports},
+  url    = {https://zahrakrm.github.io/spatial-occupancy-versus-queue-counts/}
 }</pre>
                   <button class="copy-btn js-only" type="button" data-copy="bibtex-home"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-label>Copy</span></button>
                 </div>
@@ -207,9 +207,9 @@
             <div class="pub-highlights">
               <h4>Highlights</h4>
               <ul>
-                <li>Built a CNN-based DQN that sets signal phases from raw 20×20 occupancy images; on the original waiting-time metric it beat tabular Q-learning by 17.2% and fixed-time control by 44.9%.</li>
-                <li>Ran a rigorous evaluation on 5,000 held-out episodes with strong baselines and seed-level statistics, showing that all-red clearance ticks hold 31–65% of delay and change the controller ranking.</li>
-                <li>Interpreted the learned policies with saliency, occlusion and input ablations, and showed that a phase-aware, clearance-inclusive reward cuts switching by 71%; all results are fully reproducible.</li>
+                <li>Built a convolutional DQN that sets signal phases from a 20×20 spatial occupancy image, using experience replay and a target network.</li>
+                <li>On 1,000 paired held-out episodes, it lowered mean vehicle waiting time by 13.1% relative to tabular Q-learning on queue counts (from 3.11 to 2.70 steps) and raised mean episode reward by 14.4%.</li>
+                <li>The gain holds at every demand level and is largest in light traffic. The learned Q-table is noisy and cannot take the active phase into account. The simulator, trained models, traces and evaluation dashboard are released.</li>
               </ul>
             </div>
           </div>
@@ -294,7 +294,7 @@
             <p class="when-where"><span>Sep 2022 – Jul 2026</span><span>Tehran, Iran</span></p>
             <ul class="stats">
               <li class="stat"><strong>19.37/20</strong><span>GPA (4.00/4.00)</span></li>
-              <li class="stat"><strong>2nd</strong><span>among Computer Engineering students</span></li>
+              <li class="stat"><strong>3rd</strong><span>among Computer Engineering students</span></li>
               <li class="stat"><strong>Top 10%</strong><span>of 125 undergraduates in the School of ECE</span></li>
             </ul>
           </article>
@@ -327,25 +327,43 @@
           <div class="panel skill-group">
             <h3>Programming languages</h3>
             <ul class="chips">
-              <li class="chip">Python</li><li class="chip">C/C++</li><li class="chip">JavaScript</li><li class="chip">SQL</li><li class="chip">PHP</li><li class="chip">HTML/CSS</li><li class="chip">MATLAB</li>
+              <li class="chip">Python</li><li class="chip">C/C++</li><li class="chip">MATLAB</li><li class="chip">SQL</li><li class="chip">JavaScript</li><li class="chip">PHP</li><li class="chip">HTML/CSS</li>
             </ul>
           </div>
           <div class="panel skill-group">
-            <h3>Machine learning &amp; data science</h3>
+            <h3>Reinforcement learning</h3>
             <ul class="chips">
-              <li class="chip">TensorFlow</li><li class="chip">PyTorch</li><li class="chip">Keras</li><li class="chip">NumPy</li><li class="chip">OpenCV</li><li class="chip">Matplotlib</li><li class="chip">Q-Learning</li><li class="chip">Deep Q-Networks (DQN)</li>
+              <li class="chip">Q-Learning</li><li class="chip">Deep Q-Networks (DQN)</li><li class="chip">Experience Replay</li><li class="chip">Target Networks</li><li class="chip">Reward Design</li>
             </ul>
           </div>
           <div class="panel skill-group">
-            <h3>Web development</h3>
+            <h3>Machine learning &amp; deep learning</h3>
             <ul class="chips">
-              <li class="chip">React</li><li class="chip">Firebase Realtime Database</li><li class="chip">Bootstrap</li><li class="chip">jQuery</li><li class="chip">Streamlit</li>
+              <li class="chip">PyTorch</li><li class="chip">TensorFlow</li><li class="chip">Keras</li><li class="chip">CNNs</li><li class="chip">NumPy</li><li class="chip">Matplotlib</li>
+            </ul>
+          </div>
+          <div class="panel skill-group">
+            <h3>Computer vision</h3>
+            <ul class="chips">
+              <li class="chip">OpenCV</li>
+            </ul>
+          </div>
+          <div class="panel skill-group">
+            <h3>Search &amp; planning</h3>
+            <ul class="chips">
+              <li class="chip">A*</li><li class="chip">RBFS</li><li class="chip">BFS</li><li class="chip">DFS</li><li class="chip">UCS</li><li class="chip">Heuristic Search</li>
             </ul>
           </div>
           <div class="panel skill-group">
             <h3>Tools &amp; technologies</h3>
             <ul class="chips">
-              <li class="chip">Linux</li><li class="chip">Git/GitHub</li><li class="chip">VS Code</li><li class="chip">LaTeX</li><li class="chip">Simulink</li>
+              <li class="chip">Linux</li><li class="chip">Git/GitHub</li><li class="chip">Simulink</li><li class="chip">LaTeX</li><li class="chip">VS Code</li>
+            </ul>
+          </div>
+          <div class="panel skill-group">
+            <h3>Web development</h3>
+            <ul class="chips">
+              <li class="chip">React</li><li class="chip">Firebase</li><li class="chip">Bootstrap</li><li class="chip">jQuery</li><li class="chip">Streamlit</li>
             </ul>
           </div>
         </div>
@@ -391,7 +409,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span data-year>2026</span> Zahra Karami</p>
-      <p>Last updated October 2026 · <a href="#top">Back to top</a></p>
+      <p>Last updated November 2026 · <a href="#top">Back to top</a></p>
     </div>
   </footer>
 </body>
